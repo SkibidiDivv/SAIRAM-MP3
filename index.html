@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-User Lock Screen + SAIRAM Music Player</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Bitter:400,700">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700">
+</head>
+<body>
+  <!-- Lock Screen -->
+  <div id="lockScreen">
+    <div class="login-box">
+      <h2>🔒 User Login</h2>
+      <input type="text" id="userIdInput" placeholder="Enter User ID">
+      <input type="password" id="passwordInput" placeholder="Enter Password">
+      <button id="unlockBtn">Unlock</button>
+      <div id="errorMsg">❌ Incorrect User ID or Password</div>
+    </div>
+  </div>
+
+  <!-- App Content -->
+  <div id="appContent">
+    <header class="header-dark">
+      <div class="container text-center">
+        <h1>SAIRAM</h1>
+        <h3>Music Player & Downloader</h3>
+        <p>Ad-Free, Metadata, & Modern Design</p>
+      </div>
+    </header>
+
+    <section class="highlight-clean">
+      <div class="text-center">
+        <select id="saavn-bitrate">
+          <option value="4">320kbps</option>
+          <option value="3" selected>160kbps</option>
+          <option value="2">96kbps</option>
+          <option value="1">48kbps</option>
+        </select>
+      </div>
+
+      <div class="container">
+        <form class="text-center" action="#" method="get">
+          <input class="form-control" type="text" id="saavn-search-box" placeholder="Enter Name, Year, Artist">
+          <button class="btn btn-primary" id="saavn-search-trigger" type="submit" onclick="SaavnSearch()">Search</button>
+        </form>
+        <h5 class="text-uppercase text-center">Results</h5>
+        <div id="saavn-results"> <h5>Featured</h5> </div>
+      </div>
+    </section>
+
+    <!-- Music Player -->
+    <div id="audio-player">
+      <div class="row">
+        <div class="col-auto">
+          <img id="player-image" src="https://i.pinimg.com/originals/ed/54/d2/ed54d2fa700d36d4f2671e1be84651df.jpg" alt="cover">
+        </div>
+        <div class="col">
+          <span id="player-name">Song</span><br>
+          <span id="player-album">Album</span><br>
+          <audio id="player" controls controlsList="nodownload">
+            <source id="audioSource" src="">
+            Your browser does not support the audio format.
+          </audio>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Download Button -->
+    <div class="float-button">
+      <a href="javascript:void(0);" id="mpopupLink">
+        <img src="https://img.icons8.com/ios/50/000000/download.png">
+      </a>
+    </div>
+
+    <!-- Popup -->
+    <div id="mpopupBox" class="mpopup">
+      <div class="modal-content">
+        <div class="modal-header">
+          <span class="close">×</span>
+          <h2>Downloads</h2>
+        </div>
+        <div class="modal-body">
+          <ul id="download-list" class="nobullets"></ul>
+        </div>
+        <div class="modal-footer">
+          <p>Don't flood the Media Server, Have patience...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.6.1/js/bootstrap.bundle.min.js"></script>
+  <script src="https://saavn-web-ui.vercel.app/assets/js/functions.js"></script>
+  <script src="https://saavn-web-ui.vercel.app/assets/js/saavn-search.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
